@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bellini – Buat Akun</title>
+
+  <!-- Font: Cormorant Garamond (judul), PT Sans (teks), JetBrains Mono (nomor kartu) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=JetBrains+Mono:wght@400;500&family=PT+Sans:wght@400;700&display=swap" rel="stylesheet" />
+
+  <!-- Ikon Lucide -->
+  <script src="https://unpkg.com/lucide@0.469.0/dist/umd/lucide.min.js" defer></script>
+
+  <link rel="stylesheet" href="css/daftar2.css" />
+  <script src="js/daftar2.js" defer></script>
+</head>
+<body>
+  <main class="card">
+    <header class="brand">
+      <div class="brand__logo" aria-hidden="true">
+        <svg viewBox="0 0 64 64" width="34" height="34" fill="none" stroke="#1a0b0b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M14 14c4 0 8 3 10 8l6 14c2 4 6 6 11 7l8 2v5H28L14 38c-3-3-3-8 0-11" />
+          <path d="M44 52v-6" />
+          <path d="M20 22l8 6" />
+        </svg>
+      </div>
+      <h2 class="brand__name">Bellini</h2>
+      <span class="badge">Langkah 2 dari 2 &bull; Informasi Bank &amp; Kartu</span>
+    </header>
+
+    <section class="intro">
+      <h1 class="intro__title">Lengkapi Data Pembayaran</h1>
+      <p class="intro__text">Simpan kartu untuk checkout lebih cepat di butik Bellini.</p>
+    </section>
+
+    <form id="paymentForm" novalidate>
+      <div class="field">
+        <label for="bank" class="field__label">Nama Bank</label>
+        <div class="select">
+          <select id="bank" name="bank" required>
+            <option value="" disabled selected>Pilih nama bank</option>
+          </select>
+          <i data-lucide="chevron-down" class="select__icon"></i>
+        </div>
+        <p class="field__error" id="bankError"></p>
+      </div>
+
+      <div class="row">
+        <div class="field field--grow">
+          <label for="cardNumber" class="field__label">Nomor Kartu</label>
+          <input
+            type="text"
+            id="cardNumber"
+            name="cardNumber"
+            class="input input--mono"
+            placeholder="4532 8810 2940 8910"
+            inputmode="numeric"
+            autocomplete="cc-number"
+            maxlength="19"
+            required
+          />
+          <p class="field__error" id="cardNumberError"></p>
+        </div>
+
+        <div class="field field--cvv">
+          <label for="cvv" class="field__label">CVV / CVC</label>
+          <input
+            type="password"
+            id="cvv"
+            name="cvv"
+            class="input input--mono"
+            placeholder="•••"
+            inputmode="numeric"
+            autocomplete="cc-csc"
+            maxlength="4"
+            required
+          />
+          <p class="field__error" id="cvvError"></p>
+        </div>
+      </div>
+
+      <div class="notice">
+        <i data-lucide="lock" class="notice__icon"></i>
+        <span>Data kartu Anda dienkripsi dan tidak dibagikan kepada pihak ketiga.</span>
+      </div>
+
+      <button type="submit" class="btn btn--primary">
+        <i data-lucide="circle-check"></i>
+        <span>Selesaikan Pendaftaran</span>
+      </button>
+
+      <button type="button" class="btn btn--ghost" id="backBtn">
+        <i data-lucide="arrow-left"></i>
+        <span>Kembali ke Langkah 1</span>
+      </button>
+    </form>
+  </main>
+</body>
+</html>

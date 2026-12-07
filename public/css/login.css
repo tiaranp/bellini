@@ -1,0 +1,269 @@
+:root {
+  --bg: #fdf8f6;
+  --card: #ffffff;
+  --border: #ecd6da;
+  --maroon: #4f0012;
+  --maroon-hover: #6a0a20;
+  --ink: #1b2a2f;
+  --muted: #5a4a4d;
+  --error: #b3261e;
+  --font-display: "Cormorant Garamond", Georgia, serif;
+  --font-body: "PT Sans", "Segoe UI", Arial, sans-serif;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  background: var(--bg);
+  font-family: var(--font-body);
+  color: var(--muted);
+}
+
+/* ---------- Card ---------- */
+.login-card {
+  width: 100%;
+  max-width: 417px;
+  padding: 30px;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 28px;
+  text-align: center;
+}
+
+/* ---------- Brand ---------- */
+.brand {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.brand-logo {
+  width: 75px;
+  height: 75px;
+  border: 1px solid #e6e6e6;
+  border-radius: 14px;
+  background: linear-gradient(145deg, #ffffff, #ececec);
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.brand-logo img {
+  width: 80%;
+  height: 80%;
+  object-fit: contain;
+}
+
+.brand-name {
+  margin-top: 4px;
+  font-family: var(--font-display);
+  font-size: 24px;
+  font-weight: 600;
+  color: var(--maroon);
+}
+
+/* ---------- Heading ---------- */
+.title {
+  margin: 12px 0 6px;
+  font-family: var(--font-display);
+  font-size: 36px;
+  font-weight: 600;
+  line-height: 1.1;
+  color: var(--ink);
+}
+
+.subtitle {
+  margin: 0 0 28px;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+/* ---------- Form ---------- */
+form {
+  text-align: left;
+}
+
+.field {
+  margin-bottom: 18px;
+}
+
+label {
+  display: block;
+  margin-bottom: 8px;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.label-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+}
+
+.link-small {
+  margin-bottom: 8px;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--maroon);
+  text-decoration: none;
+}
+
+.link-small:hover,
+.register a:hover {
+  text-decoration: underline;
+}
+
+input {
+  width: 100%;
+  height: 40px;
+  padding: 0 14px;
+  font-family: var(--font-body);
+  font-size: 14px;
+  color: var(--ink);
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+input::placeholder {
+  color: #6b5d60;
+}
+
+input:focus {
+  border-color: var(--maroon);
+  box-shadow: 0 0 0 3px rgba(79, 0, 18, 0.12);
+}
+
+input.invalid {
+  border-color: var(--error);
+}
+
+.error {
+  display: block;
+  min-height: 0;
+  margin-top: 6px;
+  font-size: 12px;
+  color: var(--error);
+}
+
+.error:empty {
+  display: none;
+}
+
+/* ---------- Password toggle ---------- */
+.input-wrap {
+  position: relative;
+}
+
+.input-wrap input {
+  padding-right: 44px;
+}
+
+.toggle-password {
+  position: absolute;
+  top: 50%;
+  right: 8px;
+  transform: translateY(-50%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  color: #3b2f32;
+  background: none;
+  border: 0;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.toggle-password:focus-visible {
+  outline: 2px solid var(--maroon);
+}
+
+.toggle-password .icon-eye-off {
+  display: none;
+}
+
+.toggle-password.is-visible .icon-eye {
+  display: none;
+}
+
+.toggle-password.is-visible .icon-eye-off {
+  display: block;
+}
+
+/* ---------- Button ---------- */
+.btn-primary {
+  width: 100%;
+  height: 41px;
+  margin-top: 6px;
+  font-family: var(--font-body);
+  font-size: 13px;
+  font-weight: 700;
+  color: #fff;
+  background: var(--maroon);
+  border: 0;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.btn-primary:hover {
+  background: var(--maroon-hover);
+}
+
+.btn-primary:focus-visible {
+  outline: 3px solid rgba(79, 0, 18, 0.35);
+  outline-offset: 2px;
+}
+
+.btn-primary:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* ---------- Footer ---------- */
+.register {
+  margin: 22px 0 0;
+  padding-top: 16px;
+  border-top: 1px solid #e8dcde;
+  font-size: 13px;
+  text-align: center;
+}
+
+.register a {
+  font-weight: 700;
+  color: var(--maroon);
+  text-decoration: none;
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 480px) {
+  .login-card {
+    padding: 24px 20px;
+    border-radius: 22px;
+  }
+
+  .title {
+    font-size: 30px;
+  }
+}

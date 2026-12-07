@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Bellini Atelier & Boutique</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=PT+Sans:wght@400;700&family=Courier+Prime&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="css/koleksi.css" />
+</head>
+<body>
+
+  <!-- ============ HEADER ============ -->
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="beranda.html#beranda" class="brand">
+        <span class="brand-logo" aria-hidden="true">B</span>
+        <span class="brand-text">
+          <strong>Bellini</strong>
+          <small>Atelier & Boutique</small>
+        </span>
+      </a>
+
+      <nav class="main-nav" aria-label="Navigasi utama">
+        <a href="beranda.html#beranda">Beranda</a>
+        <a href="#pakaian" data-section="pakaian">Pakaian</a>
+        <a href="#tas" data-section="tas">Tas</a>
+        <a href="#heels" data-section="heels">Heels</a>
+      </nav>
+
+      <div class="header-actions">
+        <form class="search" id="searchForm" role="search">
+          <input type="search" id="searchInput" placeholder="Cari gaun, blus, blazer..." aria-label="Cari produk" autocomplete="off" />
+          <button type="submit" aria-label="Cari">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+          </button>
+        </form>
+
+        <button class="icon-btn" id="wishBtn" aria-label="Favorit">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><path d="M12 20s-7-4.4-9-9.2C1.8 7.6 3.8 4.5 7 4.5c2 0 3.5 1 5 3 1.5-2 3-3 5-3 3.2 0 5.2 3.1 4 6.3C19 15.6 12 20 12 20Z"/></svg>
+          <span class="badge" id="wishCount" hidden>0</span>
+        </button>
+
+        <button class="icon-btn" id="cartBtn" aria-label="Tas belanja">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"><path d="M5 8h14l-1 12H6L5 8Z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>
+          <span class="badge" id="cartCount">2</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- ============ PAKAIAN ============ -->
+    <section id="pakaian" class="section">
+      <div class="panel category-panel">
+        <div class="category-info">
+          <p class="kicker" id="metaPakaian">Kategori • 4 produk</p>
+          <h2>Koleksi Pakaian Cherry Cola</h2>
+          <p class="lead">Gaun satin berpotongan bias, blus beludru sutra, blazer terstruktur, dan rok lipit dalam rona merah anggur pekat.</p>
+        </div>
+        <div class="chips" id="chipsPakaian" role="group" aria-label="Filter pakaian">
+          <button class="chip active" data-filter="semua">Semua</button>
+          <button class="chip" data-filter="gaun">Gaun</button>
+          <button class="chip" data-filter="atasan">Atasan & Blazer</button>
+          <button class="chip" data-filter="rok">Rok</button>
+        </div>
+      </div>
+      <div class="grid" id="gridPakaian"></div>
+    </section>
+
+    <!-- ============ TAS ============ -->
+    <section id="tas" class="section">
+      <div class="panel category-panel">
+        <div class="category-info">
+          <p class="kicker" id="metaTas">Kategori • 4 produk</p>
+          <h2>Koleksi Tas Kulit</h2>
+          <p class="lead">Kulit halus dengan hardware emas pudar, dari tas tangan harian sampai clutch malam.</p>
+        </div>
+      </div>
+      <div class="grid" id="gridTas"></div>
+    </section>
+
+    <!-- ============ HEELS ============ -->
+    <section id="heels" class="section">
+      <div class="panel category-panel">
+        <div class="category-info">
+          <p class="kicker" id="metaHeels">Kategori • 4 produk</p>
+          <h2>Koleksi Heels</h2>
+          <p class="lead">Tinggi hak dari 5 sampai 9 cm, dengan sol dalam empuk untuk dipakai seharian.</p>
+        </div>
+      </div>
+      <div class="grid" id="gridHeels"></div>
+    </section>
+
+    <p class="empty" id="emptyState" hidden>Produk tidak ditemukan. Coba kata kunci lain, misalnya "gaun" atau "tas".</p>
+  </main>
+
+  <!-- ============ FOOTER ============ -->
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-about">
+        <h3 class="footer-brand">Bellini</h3>
+        <p>Butik daring pakaian, tas kulit, dan heels dengan kurasi warna Cherry Cola untuk gaya yang berkarakter.</p>
+      </div>
+      <div>
+        <h4>Kategori</h4>
+        <ul>
+          <li><a href="#pakaian">Pakaian</a></li>
+          <li><a href="#tas">Tas Kulit</a></li>
+          <li><a href="#heels">Heels</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Layanan Pelanggan</h4>
+        <ul>
+          <li>Senin – Sabtu, 09.00 – 18.00 WIB</li>
+          <li><a href="mailto:atelier@bellini.id">atelier@bellini.id</a></li>
+        </ul>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ============ DETAIL PRODUK ============ -->
+  <dialog id="detailDialog" class="dialog">
+    <form method="dialog" class="dialog-close"><button aria-label="Tutup">&times;</button></form>
+    <div class="dialog-body">
+      <div class="dialog-media" id="dialogMedia"></div>
+      <div class="dialog-info">
+        <p class="meta" id="dialogMeta"></p>
+        <h3 id="dialogName"></h3>
+        <p id="dialogDesc"></p>
+        <p class="price" id="dialogPrice"></p>
+        <button class="btn btn-solid" id="dialogAdd">Tambah ke Tas</button>
+      </div>
+    </div>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="js/koleksi.js"></script>
+</body>
+</html>

@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tas Bahu Kulit Merlot — Bellini Atelier & Boutique</title>
+  <meta id="pageDescription" name="description" content="Tas bahu berstruktur ramping dari kulit sapi pilihan dengan gesper logam rose-bronze.">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=PT+Sans:wght@400;700&family=Courier+Prime:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/d.tas.css">
+</head>
+<body>
+
+  <!-- ===== HEADER ===== -->
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="beranda.html" class="brand" aria-label="Bellini Atelier & Boutique">
+        <span class="brand-logo">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" aria-hidden="true">
+            <path d="M12 12c-2-4-6-5-8-3 1 4 4 5 8 3zM12 12c2-4 6-5 8-3-1 4-4 5-8 3zM12 12c-3 1-4 5-2 8 3-1 4-5 2-8zM12 12c3 1 4 5 2 8-3-1-4-5-2-8z"/>
+          </svg>
+        </span>
+        <span class="brand-text">
+          <strong>Bellini</strong>
+          <small>Atelier &amp; Boutique</small>
+        </span>
+      </a>
+
+      <nav class="main-nav" aria-label="Navigasi utama">
+        <a href="beranda.html">Beranda</a>
+        <a href="#">Pakaian</a>
+        <a href="#" class="active" aria-current="page">Tas</a>
+        <a href="#">Heels</a>
+      </nav>
+
+      <button class="cart-btn" id="cartBtn" type="button" aria-label="Lihat tas belanja">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true">
+          <path d="M7 8V7a5 5 0 0 1 10 0v1h2.2l.8 13H4L4.8 8H7zm2 0h6V7a3 3 0 0 0-6 0v1z"/>
+        </svg>
+        <span class="cart-count" id="cartCount">2</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- ===== KONTEN UTAMA ===== -->
+  <main class="page">
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <a href="beranda.html">Beranda</a><span aria-hidden="true">›</span>
+      <a href="#">Tas</a><span aria-hidden="true">›</span>
+      <span class="current" id="currentProduct">Tas Bahu Kulit Merlot</span>
+    </nav>
+
+    <section class="product">
+      <!-- Foto produk -->
+      <div class="product-media">
+        <img id="productImage"
+             src="images/koleksi2.jpg"
+             alt="Tas Bahu Kulit Merlot dengan gesper rose-bronze"
+             onerror="this.classList.add('is-missing')">
+      </div>
+
+      <!-- Info produk -->
+      <div class="product-info">
+        <div class="meta-row">
+          <span class="category" id="productCategory">Tas &bull; Kulit Sapi Halus</span>
+          <span class="sku" id="productSku">SKU BLN-BAG-008</span>
+        </div>
+
+        <h1 id="productTitle">Tas Bahu Kulit Merlot</h1>
+        <p class="price" id="price" data-value="2150000">Rp 2.150.000</p>
+
+        <p class="desc" id="productDescription">
+          Tas bahu berstruktur ramping dari kulit sapi pilihan dengan gesper logam
+          rose-bronze dan kompartemen dalam berlapis suede.
+        </p>
+
+        <hr>
+
+        <div class="color-picker" role="radiogroup" aria-labelledby="colorLabel">
+          <p id="colorLabel" class="color-label">Pilihan Warna: <span id="colorName">Cherry Cola</span></p>
+          <div class="swatches">
+            <button type="button" class="swatch is-selected" role="radio" aria-checked="true"
+                    data-name="Cherry Cola" style="--c:#6a0f1e" aria-label="Cherry Cola"></button>
+            <button type="button" class="swatch" role="radio" aria-checked="false"
+                    data-name="Terracotta" style="--c:#8f4433" aria-label="Terracotta"></button>
+            <button type="button" class="swatch" role="radio" aria-checked="false"
+                    data-name="Hitam" style="--c:#1b1b1b" aria-label="Hitam"></button>
+          </div>
+        </div>
+
+        <button type="button" class="add-btn" id="addBtn">
+          <svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true">
+            <path d="M7 8V7a5 5 0 0 1 10 0v1h2.2l.8 13H4L4.8 8H7zm2 0h6V7a3 3 0 0 0-6 0v1z"/>
+          </svg>
+          Tambah ke Tas
+        </button>
+
+        <dl class="specs" id="productSpecs">
+          <div><dt>Dimensi</dt><dd class="mono">24 × 16 × 7 cm</dd></div>
+          <div><dt>Bahan</dt><dd>100% Full-Grain Calfskin</dd></div>
+          <div><dt>Kelengkapan</dt><dd>Dust Bag &amp; Tali Panjang</dd></div>
+        </dl>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <h2>Bellini</h2>
+        <p>Butik daring pakaian, tas kulit, dan heels dengan kurasi warna Cherry Cola untuk gaya yang berkarakter.</p>
+      </div>
+
+      <div class="footer-col">
+        <h3>Kategori</h3>
+        <ul>
+          <li><a href="#">Pakaian</a></li>
+          <li><a href="#">Tas Kulit</a></li>
+          <li><a href="#">Heels</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h3>Layanan Pelanggan</h3>
+        <p>Senin – Sabtu, 09.00 – 18.00 WIB</p>
+        <p><a href="mailto:atelier@bellini.id">atelier@bellini.id</a></p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Notifikasi -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="js/d.tas.js"></script>
+</body>
+</html>
