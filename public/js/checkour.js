@@ -5,6 +5,22 @@
   const $$ = (sel, root = document) => [...root.querySelectorAll(sel)];
 
   const formatRupiah = (n) => "Rp " + n.toLocaleString("id-ID");
+  const cartItems = window.BelliniCart.getItems();
+  const subtotal = cartItems.reduce((sum, item) => sum + item.price * item.qty, 0);
+  const totalQty = cartItems.reduce((sum, item) => sum + item.qty, 0);
+  const checkoutParams = new URLSearchParams(window.location.search);
+  const promoCode = checkoutParams.get("promo");
+  const discountRate = promoCode === "BELLINI10" ? 0.1 : 0;
+  const discount = Math.round(subtotal * discountRate);
+  const discountedSubtotal = subtotal - discount;
+  const regularShippingCost = discountedSubtotal >= 1000000 || subtotal === 0 ? 0 : 25000;
+  const requestedShippingCost = new URLSearchParams(window.location.search).get("shipping");
+  const validShippingCosts = [regularShippingCost, 35000];
+  const shippingIsValid = requestedShippingCost === null
+    || validShippingCosts.includes(Number(requestedShippingCost));
+  const initialShippingCost = requestedShippingCost === null || !shippingIsValid
+    ? regularShippingCost
+    : Number(requestedShippingCost);
   const savedCardLastFour = sessionStorage.getItem("savedCardLastFour");
   if (savedCardLastFour && /^\d{4}$/.test(savedCardLastFour)) {
     const savedCardHint = $("#saved-card-hint");
@@ -13,11 +29,61 @@
   }
 
   /* ---------- Ringkasan & total ---------- */
-  const subtotal = $$(".item-price").reduce((sum, el) => sum + Number(el.dataset.price), 0);
-  let shippingCost = 0;
+  const itemList = $(".items");
+  const emptyMessage = $("#checkout-empty");
+  const regularShippingInput = $('input[name="shipping"][value="0"]');
+  const regularShippingLabel = regularShippingInput.closest(".option");
+  let shippingCost = initialShippingCost;
+
+  function renderItems() {
+    itemList.querySelectorAll(".item").forEach((item) => item.remove());
+    emptyMessage.hidden = cartItems.length !== 0;
+
+    cartItems.forEach((item) => {
+      const row = document.createElement("li");
+      row.className = "item";
+
+      const thumb = document.createElement("div");
+      thumb.className = "thumb";
+      const image = document.createElement("img");
+      image.src = item.image;
+      image.alt = item.name;
+      thumb.append(image);
+
+      const info = document.createElement("div");
+      info.className = "item-info";
+      const name = document.createElement("strong");
+      name.textContent = item.name;
+      const variant = document.createElement("small");
+      variant.textContent = `${item.variant} • Qty ${item.qty}`;
+      info.append(name, variant);
+
+      const price = document.createElement("span");
+      price.className = "mono item-price";
+      price.textContent = formatRupiah(item.price * item.qty);
+      row.append(thumb, info, price);
+      itemList.insertBefore(row, emptyMessage);
+    });
+
+    $("#subtotal-label").textContent = `Subtotal (${totalQty} produk)`;
+    $("#discount-row").hidden = discount === 0;
+    $("#discount").textContent = "- " + formatRupiah(discount);
+    regularShippingInput.value = String(regularShippingCost);
+    regularShippingLabel.querySelector(".price").textContent =
+      regularShippingCost === 0 ? "Gratis" : formatRupiah(regularShippingCost);
+    $$('input[name="shipping"]').forEach((input) => {
+      const isSelected = Number(input.value) === shippingCost;
+      input.checked = isSelected;
+      input.closest(".option").classList.toggle("selected", isSelected);
+    });
+    $("#pay-btn").disabled = cartItems.length === 0;
+    if (!shippingIsValid) {
+      showToast("Pilihan ongkir tidak valid. Ongkir reguler diterapkan.", true);
+    }
+  }
 
   function updateTotals() {
-    const total = subtotal + shippingCost;
+    const total = discountedSubtotal + shippingCost;
     $("#subtotal").textContent = formatRupiah(subtotal);
     $("#ongkir").textContent = shippingCost === 0 ? "Gratis" : formatRupiah(shippingCost);
     $("#total").textContent = formatRupiah(total);
@@ -41,6 +107,16 @@
       input.closest(".option").classList.add("selected");
     });
   });
+  const requestedPaymentMethod = checkoutParams.get("payment");
+  const selectedPaymentInput = $$('input[name="payment"]').find(
+    (input) => input.value === requestedPaymentMethod
+  );
+  if (selectedPaymentInput) {
+    selectedPaymentInput.checked = true;
+    selectedPaymentInput.closest(".option").classList.add("selected");
+    $$(".option-pay").filter((option) => option !== selectedPaymentInput.closest(".option"))
+      .forEach((option) => option.classList.remove("selected"));
+  }
 
   /* ---------- Format input kartu ---------- */
   const digitsOnly = (v) => v.replace(/\D/g, "");
@@ -103,6 +179,10 @@
 
   form.addEventListener("submit", (e) => {
     e.preventDefault();
+    if (cartItems.length === 0) {
+      showToast("Keranjang Anda kosong. Silakan pilih produk terlebih dahulu.", true);
+      return;
+    }
     if (!validate()) {
       showToast("Periksa kembali kolom yang ditandai merah.", true);
       const first = $("input.invalid");
@@ -110,22 +190,49 @@
       return;
     }
 
+    const method = $('input[name="payment"]:checked').value;
+    if (method === "va") {
+      const vaUrl = new URL("va.html", window.location.href);
+      if (discountRate > 0) {
+        vaUrl.searchParams.set("promo", promoCode);
+      }
+      vaUrl.searchParams.set("shipping", String(shippingCost));
+      window.location.href = vaUrl.href;
+      return;
+    }
+
+    if (method === "qris") {
+      const qrUrl = new URL("qr.html", window.location.href);
+      if (discountRate > 0) {
+        qrUrl.searchParams.set("promo", promoCode);
+      }
+      qrUrl.searchParams.set("shipping", String(shippingCost));
+      window.location.href = qrUrl.href;
+      return;
+    }
+
+    const successUrl = new URL("sukses.html", window.location.href);
+    if (discountRate > 0) {
+      successUrl.searchParams.set("promo", promoCode);
+    }
+    successUrl.searchParams.set("shipping", String(shippingCost));
+    successUrl.searchParams.set("payment", "card");
+
     const btn = $("#pay-btn");
     btn.disabled = true;
     $("#pay-label").textContent = "Memproses…";
 
     // Simulasi proses pembayaran — ganti dengan panggilan API sebenarnya
     setTimeout(() => {
-      btn.disabled = false;
-      updateTotals();
       $("#no-kartu").value = "";
       $("#expiry").value = "";
       $("#cvv").value = "";
-      showToast("Pesanan berhasil dibuat. Terima kasih, " + $("#nama").value.split(" ")[0] + "!");
+      window.location.href = successUrl.href;
     }, 1400);
   });
 
   $$("input").forEach((el) => el.addEventListener("input", () => el.classList.remove("invalid")));
 
+  renderItems();
   updateTotals();
 })();

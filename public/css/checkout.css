@@ -170,6 +170,7 @@ input.invalid { border-color: #b3261e; box-shadow: 0 0 0 3px rgba(179,38,30,.12)
 
 .totals { padding: 16px 0 14px; border-bottom: 1px solid var(--line); display: flex; flex-direction: column; gap: 10px; }
 .totals > div { display: flex; justify-content: space-between; font-size: 14px; color: var(--muted); }
+.totals > [hidden] { display: none; }
 .totals dd { color: var(--text); font-size: 14px; }
 .totals .shipping-cost { color: var(--wine); font-weight: 500; }
 

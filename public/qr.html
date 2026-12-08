@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pembayaran QRIS - Bellini</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=IBM+Plex+Mono:wght@400;500;600&family=Merriweather+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/qr.css">
+</head>
+<body>
+
+  <!-- ============ HEADER ============ -->
+  <header class="topbar">
+    <a href="#" class="topbar__back">
+      <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+      Kembali ke Checkout
+    </a>
+
+    <div class="brand">
+      <span class="brand__logo">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="#4a0010" stroke-width="1.6" stroke-linecap="round"><path d="M12 3c2 3 5 4 5 8a5 5 0 0 1-10 0c0-4 3-5 5-8z"/></svg>
+      </span>
+      <span class="brand__name">Bellini</span>
+    </div>
+
+    <div class="secure">
+      <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
+      Pembayaran Aman
+    </div>
+  </header>
+
+  <main class="page">
+
+    <!-- ============ JUDUL + TIMER ============ -->
+    <section class="intro">
+      <div>
+        <h1>Pembayaran QRIS</h1>
+        <p class="intro__sub">Pesanan #BLN-2026-0842 &bull; Pindai kode QRIS menggunakan dompet digital atau mobile banking Anda.</p>
+      </div>
+
+      <div class="timer" id="timerBox" role="timer" aria-live="off">
+        <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+        <span class="timer__label">Berlaku Selama:</span>
+        <span class="timer__value" id="timerValue">15:00</span>
+      </div>
+    </section>
+
+    <div class="layout">
+
+      <!-- ============ KARTU QR ============ -->
+      <section class="card qr-card">
+        <div class="qr-panel">
+          <p class="qr-panel__std">QRIS STANDAR NASIONAL</p>
+          <h2 class="qr-panel__merchant">Bellini Atelier &amp; Boutique</h2>
+          <p class="qr-panel__nmid">NMID: ID1026048912345</p>
+
+          <div class="qr-box" id="qrBox">
+            <div id="qrCode" aria-label="Kode QRIS pembayaran" role="img"></div>
+
+            <div class="qr-expired" id="qrExpired" hidden>
+              <p>Kode QR kedaluwarsa</p>
+              <button type="button" class="btn btn--small" id="btnRefreshExpired">Buat kode baru</button>
+            </div>
+          </div>
+
+          <p class="qr-panel__total-label">Total Nominal Pembayaran</p>
+          <p class="qr-panel__total" id="totalNominal">Rp 0</p>
+
+          <div class="qr-actions">
+            <button type="button" class="btn btn--small" id="btnRefresh">
+              <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-3-6.7L21 8"/><path d="M21 3v5h-5"/></svg>
+              Perbarui Kode QR
+            </button>
+            <button type="button" class="btn btn--small" id="btnCopy">
+              <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>
+              <span id="btnCopyText">Salin Nominal</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="wallets">
+          <p class="wallets__title">DIDUKUNG OLEH APLIKASI PEMBAYARAN</p>
+          <ul class="wallets__list">
+            <li>GoPay</li>
+            <li>OVO</li>
+            <li>Dana</li>
+            <li>ShopeePay</li>
+            <li>BCA Mobile</li>
+            <li>Livin' by Mandiri</li>
+          </ul>
+        </div>
+
+        <div class="howto">
+          <h3>Cara Membayar dengan QRIS</h3>
+          <ol>
+            <li>Buka aplikasi dompet digital atau mobile banking yang mendukung QRIS.</li>
+            <li>Pilih menu Pindai / Scan QR dan arahkan kamera ke kode QR di atas.</li>
+            <li>Pastikan nama merchant Bellini Atelier &amp; Boutique serta nominal <span id="guide-total">Rp 0</span> sudah sesuai.</li>
+            <li>Konfirmasi pembayaran dengan PIN Anda hingga transaksi dinyatakan berhasil.</li>
+          </ol>
+        </div>
+      </section>
+
+      <!-- ============ RINGKASAN TAGIHAN ============ -->
+      <aside class="card summary">
+        <h2 class="summary__title">Ringkasan Tagihan</h2>
+
+        <ul class="items">
+          <li id="qr-empty" hidden>Keranjang Anda kosong.</li>
+        </ul>
+
+        <dl class="totals">
+          <div class="totals__row">
+            <dt id="qr-subtotal-label">Subtotal (0 produk)</dt>
+            <dd id="qr-subtotal">Rp 0</dd>
+          </div>
+          <div class="totals__row" id="qr-discount-row" hidden>
+            <dt>Diskon Promo</dt>
+            <dd id="qr-discount">- Rp 0</dd>
+          </div>
+          <div class="totals__row">
+            <dt>Ongkos Kirim</dt>
+            <dd id="qr-shipping" class="free">Gratis</dd>
+          </div>
+        </dl>
+
+        <div class="grand">
+          <span>Total Tagihan</span>
+          <strong id="qr-grand-total">Rp 0</strong>
+        </div>
+
+        <button type="button" class="btn btn--primary" id="btnPaid">
+          <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8V5a2 2 0 0 1 2-2h3M16 3h3a2 2 0 0 1 2 2v3M21 16v3a2 2 0 0 1-2 2h-3M8 21H5a2 2 0 0 1-2-2v-3"/><path d="M8 12h8"/></svg>
+          <span id="btnPaidText">Saya Sudah Membayar</span>
+        </button>
+
+        <p class="summary__note">Transaksi terenkripsi SSL 256-bit &bull; Verifikasi QRIS real-time.</p>
+      </aside>
+
+    </div>
+  </main>
+
+  <!-- Notifikasi kecil (toast) -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="js/cart-store.js"></script>
+  <script src="js/qr.js"></script>
+</body>
+</html>

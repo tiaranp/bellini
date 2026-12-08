@@ -167,8 +167,15 @@ promoInput.addEventListener("keydown", (e) => {
 
 // ---------- Checkout ----------
 checkoutBtn.addEventListener("click", () => {
-  showToast("Mengarahkan ke halaman pembayaran...");
-  // TODO: window.location.href = "pembayaran.html";
+  if (cart.length === 0) {
+    return;
+  }
+
+  const checkoutUrl = new URL("checkout.html", window.location.href);
+  if (appliedPromo) {
+    checkoutUrl.searchParams.set("promo", appliedPromo.code);
+  }
+  window.location.href = checkoutUrl.href;
 });
 
 // ---------- Mulai ----------

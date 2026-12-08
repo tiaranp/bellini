@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pembayaran Transfer Virtual Account | Bellini</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="css/va.css" />
+</head>
+<body>
+  <div class="page">
+
+    <!-- ===== Topbar ===== -->
+    <header class="topbar">
+      <a href="checkout.html" class="back-link">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+        Kembali ke Checkout
+      </a>
+
+      <div class="brand">
+        <span class="brand-logo">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#4a0010" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c2 3 5 4 5 8a5 5 0 0 1-10 0c0-4 3-5 5-8z"/><path d="M12 21v-6"/></svg>
+        </span>
+        <span class="brand-name">Bellini</span>
+      </div>
+
+      <div class="secure">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
+        Pembayaran Aman
+      </div>
+    </header>
+
+    <!-- ===== Judul & timer ===== -->
+    <section class="heading">
+      <div>
+        <h1>Pembayaran Transfer Virtual Account</h1>
+        <p class="subtitle">Pesanan #BLN-2026-0842 &bull; Selesaikan transfer sesuai nomor Virtual Account di bawah ini.</p>
+      </div>
+
+      <div class="timer" role="timer" aria-live="off">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+        <span class="timer-label">Batas Waktu:</span>
+        <span class="timer-value" id="countdown">23:59:12</span>
+      </div>
+    </section>
+
+    <main class="layout">
+
+      <!-- ===== Kolom kiri: pembayaran ===== -->
+      <section class="panel pay-panel">
+        <p class="small-label">PILIH BANK TUJUAN</p>
+
+        <div class="bank-tabs" id="bankTabs" role="tablist">
+          <button class="bank-tab active" data-bank="bca" role="tab">BCA</button>
+          <button class="bank-tab" data-bank="mandiri" role="tab">Mandiri</button>
+          <button class="bank-tab" data-bank="bni" role="tab">BNI</button>
+          <button class="bank-tab" data-bank="bri" role="tab">BRI</button>
+        </div>
+
+        <div class="va-card">
+          <div class="va-head">
+            <div class="va-method">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#4a0010" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10l9-6 9 6"/><path d="M5 10v8M9.5 10v8M14.5 10v8M19 10v8"/><path d="M3 21h18"/></svg>
+              <div>
+                <span class="muted-xs">Metode Pembayaran</span>
+                <strong id="bankName">BCA Virtual Account</strong>
+              </div>
+            </div>
+            <span class="badge">Verifikasi Otomatis</span>
+          </div>
+
+          <div class="va-row">
+            <div>
+              <span class="muted-xs">Nomor Virtual Account</span>
+              <p class="va-number" id="vaNumber">8801 0812 8490 3310</p>
+            </div>
+            <button class="btn-copy" id="copyVa" type="button">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>
+              Salin Nomor
+            </button>
+          </div>
+
+          <div class="va-row">
+            <div>
+              <span class="muted-xs">Total Nominal Transfer</span>
+              <p class="va-amount" id="vaAmount">Rp 3.640.000</p>
+            </div>
+            <button class="btn-copy" id="copyAmount" type="button">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>
+              Salin Nominal
+            </button>
+          </div>
+        </div>
+
+        <div class="guide-head">
+          <h2>Petunjuk Transfer</h2>
+          <div class="toggle" id="guideToggle">
+            <button class="toggle-btn active" data-type="mbanking" type="button">m-Banking</button>
+            <button class="toggle-btn" data-type="atm" type="button">ATM</button>
+          </div>
+        </div>
+
+        <ol class="guide-list" id="guideList"></ol>
+      </section>
+
+      <!-- ===== Kolom kanan: ringkasan ===== -->
+      <aside class="panel summary-panel">
+        <h2 class="summary-title">Ringkasan Tagihan</h2>
+
+        <ul class="items">
+          <li id="va-empty" hidden>Keranjang Anda kosong. Silakan pilih produk terlebih dahulu.</li>
+        </ul>
+
+        <div class="calc">
+          <div class="calc-row"><span id="va-subtotal-label">Subtotal (0 produk)</span><span class="mono" id="va-subtotal">Rp 0</span></div>
+          <div class="calc-row" id="va-discount-row" hidden><span>Diskon Promo</span><span class="mono" id="va-discount">- Rp 0</span></div>
+          <div class="calc-row"><span>Ongkos Kirim</span><span class="mono free" id="va-shipping">Gratis</span></div>
+        </div>
+
+        <div class="total">
+          <span>Total Tagihan</span>
+          <span class="total-amount" id="va-total">Rp 0</span>
+        </div>
+
+        <p id="va-error" class="note" role="status" hidden></p>
+        <button class="btn-primary" id="paidBtn" type="button">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l2.4 2.1 3.2-.3.9 3.1 2.8 1.7-1 3.1 1 3.1-2.8 1.7-.9 3.1-3.2-.3L12 22l-2.4-2.1-3.2.3-.9-3.1L2.7 15.4l1-3.1-1-3.1 2.8-1.7.9-3.1 3.2.3z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg>
+          <span id="paidBtnText">Saya Sudah Membayar</span>
+        </button>
+
+        <p class="note">Transaksi terenkripsi SSL 256-bit &bull; Verifikasi Virtual Account otomatis.</p>
+      </aside>
+    </main>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="js/cart-store.js"></script>
+  <script src="js/va.js"></script>
+</body>
+</html>
