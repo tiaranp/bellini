@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Checkout & Pembayaran | Bellini</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Figtree:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/checkout.css">
+</head>
+<body>
+
+  <header class="topbar">
+    <a href="#" class="back-link">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+      Kembali ke Keranjang
+    </a>
+    <div class="brand">
+      <span class="brand-logo">🪡</span>
+      <span class="brand-name">Bellini</span>
+    </div>
+    <div class="secure">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
+      Pembayaran Aman
+    </div>
+  </header>
+
+  <main class="page">
+    <h1>Checkout &amp; Pembayaran</h1>
+    <p class="lead">Lengkapi alamat pengiriman dan pilih metode pembayaran untuk menyelesaikan pesanan Anda.</p>
+
+    <div class="layout">
+
+      <!-- KOLOM KIRI -->
+      <form id="checkout-form" class="steps" novalidate>
+
+        <!-- 1. Alamat -->
+        <section class="card">
+          <h2>1. Alamat Pengiriman</h2>
+          <div class="grid-2">
+            <div class="field">
+              <label for="nama">Nama Penerima</label>
+              <input id="nama" type="text" value="Nadia Kusuma" required>
+            </div>
+            <div class="field">
+              <label for="telepon">Nomor Telepon</label>
+              <input id="telepon" type="tel" class="mono" value="+62 812-8490-3310" required>
+            </div>
+          </div>
+          <div class="field">
+            <label for="alamat">Alamat Lengkap</label>
+            <input id="alamat" type="text" value="Jl. Kemang Raya No. 48, Bangka, Mampang Prapatan" required>
+          </div>
+          <div class="grid-2">
+            <div class="field">
+              <label for="kota">Kota / Provinsi</label>
+              <input id="kota" type="text" value="Jakarta Selatan, DKI Jakarta" required>
+            </div>
+            <div class="field">
+              <label for="kodepos">Kode Pos</label>
+              <input id="kodepos" type="text" class="mono" inputmode="numeric" maxlength="5" value="12730" required>
+            </div>
+          </div>
+        </section>
+
+        <!-- 2. Pengiriman -->
+        <section class="card">
+          <h2>2. Metode Pengiriman</h2>
+          <div class="grid-2">
+            <label class="option option-ship selected">
+              <input type="radio" name="shipping" value="0" checked>
+              <span class="radio"></span>
+              <span class="option-body">
+                <strong>Reguler Butik</strong>
+                <small>Estimasi 2–3 hari kerja</small>
+              </span>
+              <span class="price mono">Gratis</span>
+            </label>
+            <label class="option option-ship">
+              <input type="radio" name="shipping" value="35000">
+              <span class="radio"></span>
+              <span class="option-body">
+                <strong>Ekspres Prioritas</strong>
+                <small>Tiba besok sebelum 18.00</small>
+              </span>
+              <span class="price mono">Rp 35.000</span>
+            </label>
+          </div>
+        </section>
+
+        <!-- 3. Pembayaran -->
+        <section class="card">
+          <h2>3. Metode Pembayaran</h2>
+
+          <div class="pay-list">
+            <label class="option option-pay selected" data-method="card">
+              <div class="pay-head">
+                <input type="radio" name="payment" value="card" checked>
+                <span class="radio"></span>
+                <strong>Kartu Kredit / Debit</strong>
+                <svg class="pay-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 10h18"/></svg>
+              </div>
+              <div class="card-fields">
+                <div class="field">
+                  <label for="no-kartu">Nomor Kartu</label>
+                  <small class="field-hint" id="saved-card-hint" hidden></small>
+                  <input id="no-kartu" class="mono" type="text" inputmode="numeric" maxlength="19" placeholder="4532 •••• •••• 8910" autocomplete="cc-number">
+                </div>
+                <div class="field">
+                  <label for="expiry">Masa Berlaku</label>
+                  <input id="expiry" class="mono" type="text" inputmode="numeric" maxlength="5" placeholder="BB/TT" autocomplete="cc-exp">
+                </div>
+                <div class="field">
+                  <label for="cvv">CVV</label>
+                  <input id="cvv" class="mono" type="password" inputmode="numeric" maxlength="4" placeholder="•••" autocomplete="cc-csc">
+                </div>
+              </div>
+            </label>
+
+            <label class="option option-pay" data-method="va">
+              <div class="pay-head">
+                <input type="radio" name="payment" value="va">
+                <span class="radio"></span>
+                <span class="option-body">
+                  <strong>Transfer Virtual Account</strong>
+                  <small>BCA, Mandiri, BNI, atau BRI (Verifikasi otomatis)</small>
+                </span>
+                <svg class="pay-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><path d="M3 10l9-6 9 6M5 10v8M9 10v8M15 10v8M19 10v8M3 20h18"/></svg>
+              </div>
+            </label>
+
+            <label class="option option-pay" data-method="qris">
+              <div class="pay-head">
+                <input type="radio" name="payment" value="qris">
+                <span class="radio"></span>
+                <span class="option-body">
+                  <strong>QRIS &amp; Dompet Digital</strong>
+                  <small>GoPay, OVO, Dana, atau QRIS bank pilihan</small>
+                </span>
+                <svg class="pay-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><path d="M14 14h3v3h-3zM20 14v1M14 20h1M18 18h3v3"/></svg>
+              </div>
+            </label>
+          </div>
+        </section>
+      </form>
+
+      <!-- KOLOM KANAN -->
+      <aside class="summary">
+        <h2>Ringkasan Pesanan</h2>
+
+        <ul class="items">
+          <li class="item">
+            <div class="thumb">
+              <img src="images/gaun.jpg" alt="Gaun Midi Satin Cerise">
+            </div>
+            <div class="item-info">
+              <strong>Gaun Midi Satin Cerise</strong>
+              <small>Cherry Cola • Ukuran M • Qty 1</small>
+            </div>
+            <span class="mono item-price" data-price="1490000">Rp 1.490.000</span>
+          </li>
+          <li class="item">
+            <div class="thumb">
+              <img src="images/tas.jpg" alt="Tas Bahu Kulit Merlot">
+            </div>
+            <div class="item-info">
+              <strong>Tas Bahu Kulit Merlot</strong>
+              <small>Cherry Cola • Rose Bronze • Qty 1</small>
+            </div>
+            <span class="mono item-price" data-price="2150000">Rp 2.150.000</span>
+          </li>
+        </ul>
+
+        <dl class="totals">
+          <div><dt>Subtotal (2 produk)</dt><dd class="mono" id="subtotal">Rp 3.640.000</dd></div>
+          <div><dt>Ongkos Kirim</dt><dd class="mono shipping-cost" id="ongkir">Gratis</dd></div>
+        </dl>
+
+        <div class="grand">
+          <span>Total Tagihan</span>
+          <strong class="mono" id="total">Rp 3.640.000</strong>
+        </div>
+
+        <button type="submit" form="checkout-form" class="pay-btn" id="pay-btn">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
+          <span id="pay-label">Bayar Rp 3.640.000</span>
+        </button>
+
+        <p class="note">Transaksi terenkripsi SSL 256-bit • Dilindungi jaminan pengembalian 14 hari Bellini.</p>
+      </aside>
+
+    </div>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="js/checkour.js"></script>
+</body>
+</html>

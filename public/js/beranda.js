@@ -5,17 +5,17 @@
 // ---------- Data produk ----------
 // Ganti nama file gambar sesuai file yang kamu simpan di folder /img
 const PRODUCTS = [
-  { id: 1, category: "Pakaian", name: "Gaun Midi Satin Cerise",     desc: "Satin cair potongan bias • Cherry Cola",   price: 1490000, image: "images/koleksi1.jpg" },
-  { id: 2, category: "Tas",     name: "Tas Bahu Kulit Merlot",      desc: "Kulit sapi halus • Gesper perunggu",       price: 2150000, image: "images/koleksi2.jpg" },
-  { id: 3, category: "Heels",   name: "Slingback Patent Amarena",   desc: "Hak 7 cm • Kulit kilap Cherry Cola",       price: 1680000, image: "images/koleksi3.jpg" },
-  { id: 4, category: "Pakaian", name: "Blus Lilit Beludru Bordeaux", desc: "Beludru sutra lembut • Lengan panjang",   price: 1120000, image: "images/koleksi4.jpg" },
+  { id: 1, cartId: "p1", category: "Pakaian", name: "Gaun Midi Satin Cerise",     desc: "Satin cair potongan bias • Cherry Cola",   price: 1490000, image: "images/koleksi1.jpg" },
+  { id: 2, cartId: "bag-merlot", category: "Tas", name: "Tas Bahu Kulit Merlot",  desc: "Kulit sapi halus • Gesper perunggu",       price: 2150000, image: "images/koleksi2.jpg" },
+  { id: 3, cartId: "heels-amarena", category: "Heels", name: "Slingback Patent Amarena", desc: "Hak 7 cm • Kulit kilap Cherry Cola", price: 1680000, image: "images/koleksi3.jpg" },
+  { id: 4, cartId: "p2", category: "Pakaian", name: "Blus Lilit Beludru Bordeaux", desc: "Beludru sutra lembut • Lengan panjang",   price: 1120000, image: "images/koleksi4.jpg" },
 ];
 
 // ---------- State ----------
 const state = {
   filter: "semua",
   query: "",
-  cart: 2, // sesuai tampilan awal (badge "2")
+  cart: window.BelliniCart.getCount(),
 };
 
 // ---------- Elemen ----------
@@ -40,6 +40,7 @@ function showToast(message) {
 }
 
 function updateCart() {
+  state.cart = window.BelliniCart.getCount();
   cartCount.textContent = state.cart;
   cartCount.classList.remove("bump");
   void cartCount.offsetWidth; // restart animasi
@@ -131,7 +132,13 @@ grid.addEventListener("click", (e) => {
   if (!btn) return;
 
   const product = PRODUCTS.find((p) => p.id === Number(btn.dataset.add));
-  state.cart += 1;
+  window.BelliniCart.add({
+    id: product.cartId,
+    category: product.category,
+    name: product.name,
+    price: product.price,
+    image: product.image,
+  }, product.desc);
   updateCart();
   animateAddButton(btn);
   showToast(`${product.name} ditambahkan ke tas`);
@@ -145,9 +152,6 @@ grid.addEventListener("click", (e) => {
 });
 
 // ---------- Tombol header ----------
-document.getElementById("cartBtn").addEventListener("click", () => {
-  showToast(`Ada ${state.cart} item di tas belanja kamu`);
-});
 document.getElementById("wishBtn").addEventListener("click", () => {
   showToast("Daftar favorit masih kosong");
 });

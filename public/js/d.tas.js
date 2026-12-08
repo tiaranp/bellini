@@ -7,7 +7,6 @@ document.addEventListener("DOMContentLoaded", () => {
   const productTitle = document.getElementById("productTitle");
   const productStorageKey = "selectedBagProduct";
 
-  let cart = 2;           // jumlah awal sesuai tampilan
   let productName = productTitle.textContent;
   let toastTimer;
 
@@ -86,8 +85,21 @@ document.addEventListener("DOMContentLoaded", () => {
 
   /* --- Tambah ke tas --- */
   addBtn.addEventListener("click", () => {
-    cart += 1;
-    cartCount.textContent = cart;
+    const product = selectedProduct || {
+      id: "bag-merlot",
+      label: "Tas Bahu",
+      name: productName,
+      price: Number(document.getElementById("price").dataset.value),
+      image: document.getElementById("productImage").getAttribute("src"),
+    };
+    window.BelliniCart.add({
+      id: product.id,
+      category: "Tas",
+      name: product.name,
+      price: product.price,
+      image: product.image,
+    }, `${product.label} • Warna: ${colorName.textContent}`);
+    cartCount.textContent = window.BelliniCart.getCount();
     animateAddButton(addBtn);
 
     cartCount.classList.remove("bump");

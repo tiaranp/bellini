@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tas Belanja | Bellini Atelier & Boutique</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Courier+Prime:wght@400;700&family=PT+Sans:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="css/keranjang.css">
+</head>
+<body>
+
+  <!-- ===== HEADER ===== -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#" class="brand">
+        <span class="brand-logo"><i class="fa-solid fa-spa"></i></span>
+        <span class="brand-text">
+          <strong>Bellini</strong>
+          <small>Atelier &amp; Boutique</small>
+        </span>
+      </a>
+
+      <nav class="main-nav" aria-label="Navigasi utama">
+        <a href="#">Beranda</a>
+        <a href="#">Pakaian</a>
+        <a href="#">Tas</a>
+        <a href="#">Heels</a>
+      </nav>
+
+      <div class="header-actions">
+        <form class="search" role="search" onsubmit="return false">
+          <input type="search" placeholder="Cari gaun, tas, heels..." aria-label="Cari produk">
+          <button type="submit" aria-label="Cari"><i class="fa-solid fa-magnifying-glass"></i></button>
+        </form>
+        <button class="icon-btn" aria-label="Favorit"><i class="fa-regular fa-heart"></i></button>
+        <a class="icon-btn" href="keranjang.html" aria-label="Tas belanja">
+          <i class="fa-solid fa-bag-shopping"></i>
+          <span class="badge" id="cart-badge">2</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- ===== JUDUL HALAMAN ===== -->
+    <section class="page-title">
+      <div>
+        <h1>Tas Belanja</h1>
+        <p id="cart-count-text">2 produk dalam tas belanja Bellini Anda</p>
+      </div>
+      <a href="koleksi.html" class="back-link"><i class="fa-solid fa-arrow-left"></i> Lanjut Belanja</a>
+    </section>
+
+    <div class="cart-layout">
+      <!-- ===== DAFTAR PRODUK ===== -->
+      <section class="cart-items-col">
+        <div class="shipping-banner" id="shipping-banner">
+          <i class="fa-solid fa-truck"></i>
+          <span id="shipping-text">Selamat! Pesanan Anda memenuhi syarat gratis ongkir ke seluruh Indonesia.</span>
+        </div>
+
+        <div id="cart-list" class="cart-list"></div>
+
+        <div id="cart-empty" class="cart-empty" hidden>
+          <i class="fa-solid fa-bag-shopping"></i>
+          <h2>Tas belanja Anda kosong</h2>
+          <p>Temukan gaun, tas, dan heels favorit Anda di koleksi Bellini.</p>
+          <a href="#" class="btn btn-primary">Mulai Belanja</a>
+        </div>
+      </section>
+
+      <!-- ===== RINGKASAN PESANAN ===== -->
+      <aside class="summary" aria-label="Ringkasan pesanan">
+        <h2>Ringkasan Pesanan</h2>
+
+        <label class="promo-label" for="promo-input">Kode Promo</label>
+        <div class="promo-row">
+          <input type="text" id="promo-input" placeholder="Masukkan BELLINI10" autocomplete="off">
+          <button type="button" id="promo-btn" class="btn btn-outline">Terapkan</button>
+        </div>
+        <p class="promo-msg" id="promo-msg" role="status"></p>
+
+        <dl class="summary-rows">
+          <div class="row"><dt>Subtotal Produk</dt><dd class="mono" id="sum-subtotal">Rp 0</dd></div>
+          <div class="row" id="row-discount" hidden><dt>Diskon Promo</dt><dd class="mono discount" id="sum-discount">- Rp 0</dd></div>
+          <div class="row"><dt>Pengiriman Reguler</dt><dd class="mono" id="sum-shipping">Gratis</dd></div>
+        </dl>
+
+        <div class="total-row">
+          <span>Total Pembayaran</span>
+          <strong class="mono" id="sum-total">Rp 0</strong>
+        </div>
+
+        <button type="button" class="btn btn-primary btn-block" id="checkout-btn">
+          <i class="fa-solid fa-lock"></i> Lanjut ke Pembayaran
+        </button>
+
+        <ul class="perks">
+          <li><i class="fa-solid fa-box-archive"></i> Dikemas dengan kotak pita eksklusif Bellini</li>
+          <li><i class="fa-solid fa-shield-halved"></i> Garansi penukaran ukuran hingga 14 hari</li>
+        </ul>
+      </aside>
+    </div>
+  </main>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <h3 class="footer-brand">Bellini</h3>
+        <p>Butik daring pakaian, tas kulit, dan heels dengan kurasi warna Cherry Cola untuk gaya yang berkarakter.</p>
+      </div>
+      <div>
+        <h4>Kategori</h4>
+        <ul>
+          <li><a href="#">Pakaian</a></li>
+          <li><a href="#">Tas Kulit</a></li>
+          <li><a href="#">Heels</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Layanan Pelanggan</h4>
+        <ul>
+          <li>Senin – Sabtu, 09.00 – 18.00 WIB</li>
+          <li><a href="mailto:atelier@bellini.id">atelier@bellini.id</a></li>
+        </ul>
+      </div>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="js/cart-store.js"></script>
+  <script src="js/keranjang.js"></script>
+</body>
+</html>

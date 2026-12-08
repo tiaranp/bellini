@@ -122,7 +122,21 @@
   }
 
   addBtn.addEventListener("click", () => {
-    bagCount.textContent = String(Number(bagCount.textContent) + 1);
+    const product = selectedProduct || {
+      id: "heels-amarena",
+      label: "Slingback",
+      name: productName,
+      price: Number(document.getElementById("productPrice").textContent.replace(/\D/g, "")),
+      image: document.getElementById("productImage").getAttribute("src"),
+    };
+    window.BelliniCart.add({
+      id: product.id,
+      category: "Heels",
+      name: product.name,
+      price: product.price,
+      image: product.image,
+    }, `${product.label} • Ukuran EU: ${selectedSize}`);
+    bagCount.textContent = String(window.BelliniCart.getCount());
     animateAddButton(addBtn);
     bagBtn.classList.remove("is-bump");
     void bagBtn.offsetWidth; // restart animasi

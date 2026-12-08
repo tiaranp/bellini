@@ -112,7 +112,21 @@ function animateAddButton(button) {
 }
 
 addBtn.addEventListener('click', () => {
-  cartTotal += 1;
+  const product = selectedProduct || {
+    id: 'p2',
+    label: 'Blus',
+    name: productName,
+    price: Number(document.getElementById('price').textContent.replace(/\D/g, '')),
+    image: document.getElementById('productImage').getAttribute('src'),
+  };
+  window.BelliniCart.add({
+    id: product.id,
+    category: 'Pakaian',
+    name: product.name,
+    price: product.price,
+    image: product.image,
+  }, `${product.label} • Ukuran: ${selectedSize}`);
+  cartTotal = window.BelliniCart.getCount();
   cartCount.textContent = cartTotal;
   animateAddButton(addBtn);
 

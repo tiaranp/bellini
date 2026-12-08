@@ -19,6 +19,7 @@ const form = document.getElementById("paymentForm");
 const bankEl = document.getElementById("bank");
 const cardEl = document.getElementById("cardNumber");
 const cvvEl = document.getElementById("cvv");
+const cardNumberError = document.getElementById("cardNumberError");
 const backBtn = document.getElementById("backBtn");
 const submitBtn = form.querySelector(".btn--primary");
 
@@ -39,6 +40,8 @@ window.addEventListener("DOMContentLoaded", () => {
 cardEl.addEventListener("input", () => {
   const digits = cardEl.value.replace(/\D/g, "").slice(0, 16);
   cardEl.value = digits.replace(/(.{4})/g, "$1 ").trim();
+  cardEl.classList.remove("is-invalid");
+  cardNumberError.textContent = "";
 });
 
 // ===== CVV: hanya angka =====
@@ -68,7 +71,13 @@ function validate() {
     valid = false;
   }
 
-  if (cvvEl.value.length < 3) {
+  const cardDigits = cardEl.value.replace(/\D/g, "");
+  if (cardDigits.length < 15 || cardDigits.length > 16) {
+    setError(cardEl, "cardNumberError", "Masukkan nomor kartu 15–16 digit.");
+    valid = false;
+  }
+
+  if (!/^\d{3,4}$/.test(cvvEl.value)) {
     setError(cvvEl, "cvvError", "Isi 3–4 digit CVV.");
     valid = false;
   }
@@ -84,8 +93,11 @@ form.addEventListener("submit", (e) => {
   submitBtn.disabled = true;
   submitBtn.querySelector("span").textContent = "Memproses...";
 
-  // Ganti bagian ini dengan pemanggilan ke payment gateway / backend Anda.
-  // Jangan simpan nomor kartu atau CVV langsung di server sendiri.
+  const cardDigits = cardEl.value.replace(/\D/g, "");
+  sessionStorage.setItem("savedCardLastFour", cardDigits.slice(-4));
+  cardEl.value = "";
+  cvvEl.value = "";
+
   setTimeout(() => {
     alert("Pendaftaran selesai!");
     window.location.href = "beranda.html";

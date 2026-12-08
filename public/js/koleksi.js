@@ -34,7 +34,7 @@ const SECTIONS = {
 const state = {
   filter: "semua",   // filter chip Pakaian
   query: "",         // kata kunci pencarian
-  cart: 2,           // jumlah awal di tas (sesuai desain)
+  cart: window.BelliniCart.getCount(),
   wishlist: new Set(),
 };
 
@@ -138,7 +138,15 @@ function updateCounters() {
 
 /* ---------- Aksi ---------- */
 function addToCart(product, button) {
-  state.cart += 1;
+  const categories = { pakaian: "Pakaian", tas: "Tas", heels: "Heels" };
+  window.BelliniCart.add({
+    id: product.id,
+    category: categories[product.cat],
+    name: product.name,
+    price: product.price,
+    image: product.image,
+  }, `${product.label} • ${product.size}`);
+  state.cart = window.BelliniCart.getCount();
   updateCounters();
   bump($("#cartCount"));
   if (button) {
@@ -236,9 +244,6 @@ $("#searchInput").addEventListener("input", (e) => {
 });
 
 // Ikon header
-$("#cartBtn").addEventListener("click", () => {
-  showToast(state.cart ? `${state.cart} produk di tas belanja` : "Tas belanja masih kosong");
-});
 $("#wishBtn").addEventListener("click", () => {
   showToast(state.wishlist.size ? `${state.wishlist.size} produk di favorit` : "Belum ada produk favorit");
 });
