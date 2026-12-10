@@ -5,29 +5,6 @@
     return;
   }
 
-/* ============ DATA ============ */
-const orders = [
-  {
-    id: "BLN-2026-0842",
-    date: "6 Desember 2026",
-    status: "packing", // packing | done
-    items: [
-      { name: "Gaun Midi Satin Cerise", variant: "Cherry Cola • Ukuran M", type: "gaun" },
-      { name: "Tas Bahu Kulit Merlot", variant: "Cherry Cola • Rose Bronze", type: "tas" }
-    ],
-    total: 3640000
-  },
-  {
-    id: "BLN-2026-0719",
-    date: "18 November 2026",
-    status: "done",
-    items: [
-      { name: "Slingback Patent Amarena", variant: "Heels • Ukuran 38", type: "heels" }
-    ],
-    total: 1680000
-  }
-];
-
 const statusMap = {
   packing: { label: "Sedang Dikemas", cls: "badge-packing" },
   done:    { label: "Selesai",        cls: "badge-done" }
@@ -39,8 +16,74 @@ const $ = (sel) => document.querySelector(sel);
 const formatRupiah = (n) =>
   "Rp " + new Intl.NumberFormat("id-ID").format(n);
 
+const formatDate = (isoDate) =>
+  new Date(isoDate).toLocaleDateString("id-ID", {
+    day: "numeric",
+    month: "long",
+    year: "numeric",
+  });
+
+function escapeHTML(value) {
+  const replacements = {
+    "&": "&amp;",
+    "<": "&lt;",
+    ">": "&gt;",
+    '"': "&quot;",
+    "'": "&#039;",
+  };
+  return value.replace(/[&<>"']/g, (character) => replacements[character]);
+}
+
+function isStoredOrder(order) {
+  return (
+    order !== null &&
+    typeof order === "object" &&
+    typeof order.id === "string" &&
+    typeof order.date === "string" &&
+    typeof order.status === "string" &&
+    Number.isFinite(order.total) &&
+    Array.isArray(order.items) &&
+    order.items.every((item) =>
+      item !== null &&
+      typeof item === "object" &&
+      typeof item.id === "string" &&
+      typeof item.name === "string" &&
+      typeof item.category === "string" &&
+      typeof item.variant === "string" &&
+      Number.isFinite(item.price) &&
+      item.price > 0 &&
+      Number.isInteger(item.qty) &&
+      item.qty > 0 &&
+      typeof item.image === "string" &&
+      item.image.startsWith("images/")
+    )
+  );
+}
+
+function readOrderHistory() {
+  const savedOrders = localStorage.getItem("belliniOrderHistory");
+  if (savedOrders === null) {
+    return [];
+  }
+
+  try {
+    const orders = JSON.parse(savedOrders);
+    if (!Array.isArray(orders) || !orders.every(isStoredOrder)) {
+      console.error("Riwayat pesanan tersimpan memiliki format yang tidak valid.");
+      return [];
+    }
+
+    return orders;
+  } catch (error) {
+    console.error("Riwayat pesanan tersimpan tidak dapat dibaca.", error);
+    return [];
+  }
+}
+
 function getRegistrationData() {
-  const savedRegistration = sessionStorage.getItem("registerStep1");
+  const savedRegistration =
+    localStorage.getItem("belliniProfile") ||
+    sessionStorage.getItem("registerStep1");
   if (!savedRegistration) {
     return null;
   }
@@ -52,11 +95,24 @@ function getRegistrationData() {
       return null;
     }
 
+    localStorage.setItem("belliniProfile", JSON.stringify(registration));
     return registration;
   } catch (error) {
     console.error("Data pendaftaran tersimpan tidak dapat dibaca.", error);
     return null;
   }
+}
+
+function getProfilePhoto() {
+  const savedPhoto = localStorage.getItem("belliniProfilePhoto");
+  if (
+    typeof savedPhoto === "string" &&
+    /^data:image\/(?:jpeg|png);base64,/i.test(savedPhoto)
+  ) {
+    return savedPhoto;
+  }
+
+  return null;
 }
 
 function renderProfile() {
@@ -69,7 +125,17 @@ function renderProfile() {
     ? name.split(/\s+/).slice(0, 2).map((part) => part[0]).join("").toUpperCase()
     : "?";
 
-  $("#avatar").textContent = initials;
+  const avatarInitials = $("#avatarInitials");
+  const avatarImage = $("#avatarImage");
+  const profilePhoto = getProfilePhoto();
+
+  avatarInitials.textContent = initials;
+  avatarInitials.hidden = Boolean(profilePhoto);
+  avatarImage.hidden = !profilePhoto;
+  if (profilePhoto) {
+    avatarImage.src = profilePhoto;
+    avatarImage.alt = `Foto profil ${name || "pengguna"}`;
+  }
   $("#profileName").textContent = name || "Nama belum tersedia";
   $("#profileEmail").textContent = email || "Email belum tersedia";
   $("#phone").textContent = phone || "Nomor telepon belum tersedia";
@@ -88,23 +154,32 @@ function showToast(msg) {
 /* ============ RENDER RIWAYAT PESANAN ============ */
 function renderOrders() {
   const list = $("#ordersList");
+  const orders = readOrderHistory();
 
-  list.innerHTML = orders.map((o) => {
-    const st = statusMap[o.status];
-    const single = o.items.length === 1;
+  if (orders.length === 0) {
+    list.innerHTML = '<p class="orders-empty">Belum ada riwayat pesanan.</p>';
+    return;
+  }
 
-    const itemsHtml = o.items.map((it, i) => `
+  list.innerHTML = orders.map((order) => {
+    const status = statusMap[order.status] || {
+      label: "Status tidak tersedia",
+      cls: "badge-done",
+    };
+    const single = order.items.length === 1;
+
+    const itemsHtml = order.items.map((item, index) => `
       <div class="item">
-        <div class="thumb ${it.type}">
-          <!-- Ganti dengan foto produk: <img src="img/nama-file.jpg" alt="${it.name}"> -->
+        <div class="thumb">
+          <img src="${escapeHTML(item.image)}" alt="${escapeHTML(item.name)}">
         </div>
         <div>
-          <p class="item-name">${it.name}</p>
-          <p class="item-variant">${it.variant}</p>
+          <p class="item-name">${escapeHTML(item.name)}</p>
+          <p class="item-variant">${escapeHTML(item.variant)} • Qty ${item.qty}</p>
         </div>
       </div>
-      ${single && o.status === "done"
-        ? `<button class="btn btn-sm" data-reorder="${o.id}" data-item="${i}">Beli Lagi</button>`
+      ${single && order.status === "done"
+        ? `<button class="btn btn-sm" data-reorder="${escapeHTML(order.id)}" data-item="${index}">Beli Lagi</button>`
         : ""}
     `).join("");
 
@@ -112,31 +187,28 @@ function renderOrders() {
       <article class="order-card">
         <div class="order-head">
           <div>
-            <p class="order-id">#${o.id}</p>
-            <p class="order-date">${o.date} • ${o.items.length} produk</p>
+            <p class="order-id">#${escapeHTML(order.id)}</p>
+            <p class="order-date">${formatDate(order.date)} • ${order.items.length} produk</p>
           </div>
-          <span class="badge ${st.cls}">${st.label}</span>
+          <span class="badge ${status.cls}">${status.label}</span>
         </div>
 
-        <div class="order-items ${single && o.status === "done" ? "single" : ""}">
+        <div class="order-items ${single && order.status === "done" ? "single" : ""}">
           ${itemsHtml}
         </div>
 
         <div class="order-foot">
           <span>Total Pembayaran</span>
-          <strong class="order-total">${formatRupiah(o.total)}</strong>
+          <strong class="order-total">${formatRupiah(order.total)}</strong>
         </div>
       </article>
     `;
   }).join("");
 }
 
-/* ============ KERANJANG ============ */
-let cartCount = 2;
-
 function updateCartBadge() {
   const badge = $("#cartBadge");
-  badge.textContent = cartCount;
+  badge.textContent = window.BelliniCart.getCount();
   badge.classList.remove("bump");
   void badge.offsetWidth; // restart animasi
   badge.classList.add("bump");
@@ -148,10 +220,23 @@ $("#ordersList").addEventListener("click", (e) => {
   const btn = e.target.closest("[data-reorder]");
   if (!btn) return;
 
-  const order = orders.find((o) => o.id === btn.dataset.reorder);
-  const item = order.items[btn.dataset.item];
+  const order = readOrderHistory().find((savedOrder) => savedOrder.id === btn.dataset.reorder);
+  const item = order?.items[Number(btn.dataset.item)];
+  if (!item) {
+    showToast("Produk pesanan tidak ditemukan");
+    return;
+  }
 
-  cartCount += 1;
+  window.BelliniCart.add(
+    {
+      id: item.id,
+      category: item.category,
+      name: item.name,
+      price: item.price,
+      image: item.image,
+    },
+    item.variant
+  );
   updateCartBadge();
   showToast(`${item.name} ditambahkan ke keranjang`);
 });
@@ -167,7 +252,7 @@ $("#searchForm").addEventListener("submit", (e) => {
 
 // Keranjang
 $("#cartBtn").addEventListener("click", () => {
-  showToast(`Ada ${cartCount} produk di keranjang`);
+  window.location.href = "keranjang.html";
 });
 
 // Keluar akun
@@ -181,4 +266,5 @@ $("#logoutBtn").addEventListener("click", () => {
 /* ============ INIT ============ */
 renderProfile();
 renderOrders();
+updateCartBadge();
 })();

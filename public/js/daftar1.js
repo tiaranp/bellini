@@ -1,4 +1,24 @@
 const form = document.getElementById("registerForm");
+const isEditingProfile = new URLSearchParams(window.location.search).get("edit") === "profile";
+
+if (isEditingProfile) {
+  const savedRegistration = sessionStorage.getItem("registerStep1");
+  if (savedRegistration) {
+    try {
+      const registration = JSON.parse(savedRegistration);
+      ["nama", "email", "telepon", "alamat"].forEach((field) => {
+        if (typeof registration[field] === "string") {
+          form[field].value = registration[field];
+        }
+      });
+    } catch (error) {
+      console.error("Data profil tersimpan tidak dapat dibaca.", error);
+    }
+  }
+
+  document.querySelector(".title").textContent = "Edit Profil";
+  form.querySelector(".btn").firstChild.textContent = "Simpan Perubahan ";
+}
 
 const rules = {
   nama: (v) => (v.trim().length < 3 ? "Nama minimal 3 karakter." : ""),
@@ -59,7 +79,8 @@ form.addEventListener("submit", (e) => {
     alamat: form.alamat.value.trim(),
   };
   sessionStorage.setItem("registerStep1", JSON.stringify(data));
+  localStorage.setItem("belliniProfile", JSON.stringify(data));
 
   // Ganti dengan halaman langkah 2 milikmu
-  window.location.href = "login.html";
+  window.location.href = isEditingProfile ? "profile.html" : "login.html";
 });

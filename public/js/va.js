@@ -138,6 +138,7 @@ function renderOrderSummary() {
   document.getElementById("va-shipping").textContent =
     shippingCost === 0 ? "Gratis" : formatRupiah(shippingCost);
   document.getElementById("va-total").textContent = formatRupiah(TOTAL);
+  vaAmount.textContent = formatRupiah(TOTAL);
 
   if (!registeredPhone) {
     vaError.hidden = false;
