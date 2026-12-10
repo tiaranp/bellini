@@ -85,6 +85,10 @@ document.addEventListener("DOMContentLoaded", () => {
 
   /* --- Tambah ke tas --- */
   addBtn.addEventListener("click", () => {
+    if (!window.BelliniAuth.requireAuthentication()) {
+      return;
+    }
+
     const product = selectedProduct || {
       id: "bag-merlot",
       label: "Tas Bahu",

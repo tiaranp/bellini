@@ -177,6 +177,34 @@
     return valid;
   }
 
+  function saveShippingInfo() {
+    const shippingOption = $('input[name="shipping"]:checked');
+    const shippingMethods = {
+      "0": { name: "Reguler Butik", eta: "Estimasi 2–3 hari kerja" },
+      "35000": { name: "Ekspres Prioritas", eta: "Tiba besok sebelum 18.00" },
+    };
+    const shippingMethod = shippingMethods[shippingOption.value];
+
+    if (!shippingMethod) {
+      showToast("Pilih metode pengiriman yang valid.", true);
+      return false;
+    }
+
+    sessionStorage.setItem("belliniShippingInfo", JSON.stringify({
+      name: $("#nama").value.trim(),
+      phone: $("#telepon").value.trim(),
+      address: [
+        $("#alamat").value.trim(),
+        $("#kota").value.trim(),
+        $("#kodepos").value.trim(),
+      ].join(", "),
+      method: shippingMethod.name,
+      eta: shippingMethod.eta,
+    }));
+
+    return true;
+  }
+
   form.addEventListener("submit", (e) => {
     e.preventDefault();
     if (cartItems.length === 0) {
@@ -190,13 +218,21 @@
       return;
     }
 
+    if (!saveShippingInfo()) {
+      return;
+    }
+
     const method = $('input[name="payment"]:checked').value;
+    const orderId = `BLN-${new Date().getFullYear()}-${Date.now()}`;
+    sessionStorage.setItem("belliniPendingOrderId", orderId);
+
     if (method === "va") {
       const vaUrl = new URL("va.html", window.location.href);
       if (discountRate > 0) {
         vaUrl.searchParams.set("promo", promoCode);
       }
       vaUrl.searchParams.set("shipping", String(shippingCost));
+      vaUrl.searchParams.set("orderId", orderId);
       window.location.href = vaUrl.href;
       return;
     }
@@ -207,6 +243,7 @@
         qrUrl.searchParams.set("promo", promoCode);
       }
       qrUrl.searchParams.set("shipping", String(shippingCost));
+      qrUrl.searchParams.set("orderId", orderId);
       window.location.href = qrUrl.href;
       return;
     }
@@ -217,6 +254,7 @@
     }
     successUrl.searchParams.set("shipping", String(shippingCost));
     successUrl.searchParams.set("payment", "card");
+    successUrl.searchParams.set("orderId", orderId);
 
     const btn = $("#pay-btn");
     btn.disabled = true;

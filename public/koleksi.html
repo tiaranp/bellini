@@ -16,7 +16,7 @@
   <!-- ============ HEADER ============ -->
   <header class="site-header">
     <div class="header-inner">
-      <a href="beranda.html#beranda" class="brand">
+      <a href="index.html#beranda" class="brand">
         <span class="brand-logo" aria-hidden="true">B</span>
         <span class="brand-text">
           <strong>Bellini</strong>
@@ -25,7 +25,7 @@
       </a>
 
       <nav class="main-nav" aria-label="Navigasi utama">
-        <a href="beranda.html#beranda">Beranda</a>
+        <a href="index.html#beranda">Beranda</a>
         <a href="#pakaian" data-section="pakaian">Pakaian</a>
         <a href="#tas" data-section="tas">Tas</a>
         <a href="#heels" data-section="heels">Heels</a>
@@ -39,10 +39,9 @@
           </button>
         </form>
 
-        <button class="icon-btn" id="wishBtn" aria-label="Favorit">
-          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><path d="M12 20s-7-4.4-9-9.2C1.8 7.6 3.8 4.5 7 4.5c2 0 3.5 1 5 3 1.5-2 3-3 5-3 3.2 0 5.2 3.1 4 6.3C19 15.6 12 20 12 20Z"/></svg>
-          <span class="badge" id="wishCount" hidden>0</span>
-        </button>
+        <a class="icon-btn" href="profile.html" aria-label="Profil">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="3.5"/><path d="M5 21a7 7 0 0 1 14 0"/></svg>
+        </a>
 
         <a class="icon-btn" id="cartBtn" href="keranjang.html" aria-label="Tas belanja">
           <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"><path d="M5 8h14l-1 12H6L5 8Z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>
@@ -142,6 +141,7 @@
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
   <script src="js/cart-store.js"></script>
+  <script src="js/auth.js"></script>
   <script src="js/koleksi.js"></script>
 </body>
 </html>

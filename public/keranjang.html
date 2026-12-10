@@ -25,7 +25,7 @@
       </a>
 
       <nav class="main-nav" aria-label="Navigasi utama">
-        <a href="#">Beranda</a>
+        <a href="index.html">Beranda</a>
         <a href="#">Pakaian</a>
         <a href="#">Tas</a>
         <a href="#">Heels</a>
@@ -36,7 +36,7 @@
           <input type="search" placeholder="Cari gaun, tas, heels..." aria-label="Cari produk">
           <button type="submit" aria-label="Cari"><i class="fa-solid fa-magnifying-glass"></i></button>
         </form>
-        <button class="icon-btn" aria-label="Favorit"><i class="fa-regular fa-heart"></i></button>
+        <a class="icon-btn" href="profile.html" aria-label="Profil"><i class="fa-solid fa-user"></i></a>
         <a class="icon-btn" href="keranjang.html" aria-label="Tas belanja">
           <i class="fa-solid fa-bag-shopping"></i>
           <span class="badge" id="cart-badge">2</span>
@@ -87,6 +87,7 @@
         <dl class="summary-rows">
           <div class="row"><dt>Subtotal Produk</dt><dd class="mono" id="sum-subtotal">Rp 0</dd></div>
           <div class="row" id="row-discount" hidden><dt>Diskon Promo</dt><dd class="mono discount" id="sum-discount">- Rp 0</dd></div>
+          <div class="row"><dt>Ongkir</dt><dd class="mono" id="sum-shipping">Rp 0</dd></div>
         </dl>
 
         <div class="total-row">

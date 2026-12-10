@@ -24,6 +24,7 @@
 }
 
 *, *::before, *::after { box-sizing: border-box; }
+#cartCount, #bagCount, #cart-badge, #cartBadge { display: none; }
 
 html { scroll-behavior: smooth; scroll-padding-top: 90px; }
 

@@ -61,5 +61,5 @@ form.addEventListener("submit", (e) => {
   sessionStorage.setItem("registerStep1", JSON.stringify(data));
 
   // Ganti dengan halaman langkah 2 milikmu
-  window.location.href = "daftar2.html";
+  window.location.href = "login.html";
 });

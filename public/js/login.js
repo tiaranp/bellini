@@ -86,7 +86,8 @@ form.addEventListener("submit", (event) => {
   console.log("Data login:", { email: payload.email });
 
   setTimeout(() => {
+    window.BelliniAuth.completeAuthentication();
     alert("Login berhasil (simulasi).");
-    window.location.href = "beranda.html";
+    window.location.href = window.BelliniAuth.getReturnTo();
   }, 800);
 });

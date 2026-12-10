@@ -130,10 +130,6 @@ function updateCounters() {
   const cart = $("#cartCount");
   cart.textContent = state.cart;
   cart.hidden = state.cart === 0;
-
-  const wish = $("#wishCount");
-  wish.textContent = state.wishlist.size;
-  wish.hidden = state.wishlist.size === 0;
 }
 
 /* ---------- Aksi ---------- */
@@ -159,8 +155,6 @@ function toggleWish(id, btn) {
   const on = !state.wishlist.has(id);
   on ? state.wishlist.add(id) : state.wishlist.delete(id);
   btn.setAttribute("aria-pressed", on);
-  updateCounters();
-  bump($("#wishCount"));
 }
 
 let dialogProduct = null;
@@ -183,7 +177,10 @@ document.addEventListener("click", (e) => {
   const product = PRODUCTS.find((p) => p.id === card.dataset.id);
 
   switch (btn.dataset.action) {
-    case "add":    addToCart(product, btn); break;
+    case "add":
+      if (!window.BelliniAuth.requireAuthentication()) return;
+      addToCart(product, btn);
+      break;
     case "detail":
       if (product.cat === "pakaian") {
         sessionStorage.setItem("selectedClothingProduct", JSON.stringify(product));
@@ -204,6 +201,8 @@ document.addEventListener("click", (e) => {
 
 // Tombol tambah di dalam dialog
 $("#dialogAdd").addEventListener("click", (event) => {
+  if (!window.BelliniAuth.requireAuthentication()) return;
+
   if (!dialogProduct) {
     $("#detailDialog").close();
     return;
@@ -241,11 +240,6 @@ $("#searchForm").addEventListener("submit", (e) => {
 $("#searchInput").addEventListener("input", (e) => {
   state.query = e.target.value;
   render();
-});
-
-// Ikon header
-$("#wishBtn").addEventListener("click", () => {
-  showToast(state.wishlist.size ? `${state.wishlist.size} produk di favorit` : "Belum ada produk favorit");
 });
 
 /* ---------- Menu aktif sesuai scroll ---------- */

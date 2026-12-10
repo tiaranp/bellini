@@ -132,6 +132,8 @@ grid.addEventListener("click", (e) => {
   if (!btn) return;
 
   const product = PRODUCTS.find((p) => p.id === Number(btn.dataset.add));
+  if (!window.BelliniAuth.requireAuthentication()) return;
+
   window.BelliniCart.add({
     id: product.cartId,
     category: product.category,
@@ -149,11 +151,6 @@ grid.addEventListener("click", (e) => {
     btn.textContent = "Tambah ke Tas";
     btn.classList.remove("added");
   }, 1400);
-});
-
-// ---------- Tombol header ----------
-document.getElementById("wishBtn").addEventListener("click", () => {
-  showToast("Daftar favorit masih kosong");
 });
 
 // ---------- Init ----------

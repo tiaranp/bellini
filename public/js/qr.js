@@ -242,6 +242,10 @@
         successUrl.searchParams.set("shipping", String(shippingCost));
       }
       successUrl.searchParams.set("payment", "qris");
+      const orderId = searchParams.get("orderId");
+      if (orderId) {
+        successUrl.searchParams.set("orderId", orderId);
+      }
       window.location.href = successUrl.href;
     }, 1600);
   }

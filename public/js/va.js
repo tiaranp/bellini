@@ -1,9 +1,9 @@
 /* ===== Data ===== */
 const BANKS = {
-  bca:     { name: "BCA Virtual Account",     va: "8801 0812 8490 3310" },
-  mandiri: { name: "Mandiri Virtual Account", va: "8908 1234 5678 9012" },
-  bni:     { name: "BNI Virtual Account",     va: "8810 0812 8490 3310" },
-  bri:     { name: "BRI Virtual Account",     va: "2630 0812 8490 3310" },
+  bca:     { name: "BCA Virtual Account",     prefix: "8801" },
+  mandiri: { name: "Mandiri Virtual Account", prefix: "8908" },
+  bni:     { name: "BNI Virtual Account",     prefix: "8810" },
+  bri:     { name: "BRI Virtual Account",     prefix: "2630" },
 };
 
 const GUIDES = {
@@ -52,8 +52,53 @@ const toast       = document.getElementById("toast");
 const paidBtn     = document.getElementById("paidBtn");
 const paidBtnText = document.getElementById("paidBtnText");
 const vaError     = document.getElementById("va-error");
+const copyVa      = document.getElementById("copyVa");
 
 let currentGuide = "mbanking";
+
+function getRegisteredPhone() {
+  const savedRegistration = sessionStorage.getItem("registerStep1");
+  if (!savedRegistration) {
+    return null;
+  }
+
+  let registration;
+  try {
+    registration = JSON.parse(savedRegistration);
+  } catch (error) {
+    console.error("Data pendaftaran tersimpan tidak dapat dibaca.", error);
+    return null;
+  }
+
+  if (!registration || typeof registration.telepon !== "string") {
+    console.error("Data pendaftaran tersimpan tidak memiliki nomor telepon yang valid.");
+    return null;
+  }
+
+  const compactPhone = registration.telepon.replace(/[\s-]/g, "");
+  const nationalPhone = compactPhone.replace(/^\+?62/, "0");
+  if (!/^08\d{8,11}$/.test(nationalPhone)) {
+    console.error("Nomor telepon pendaftaran tersimpan memiliki format yang tidak valid.");
+    return null;
+  }
+
+  return nationalPhone;
+}
+
+const registeredPhone = getRegisteredPhone();
+
+function renderBank(bankKey) {
+  const bank = BANKS[bankKey];
+  if (!bank) {
+    console.error("Bank Virtual Account yang dipilih tidak valid.");
+    return;
+  }
+
+  bankName.textContent = bank.name;
+  vaNumber.textContent = registeredPhone
+    ? `${bank.prefix}${registeredPhone}`.replace(/(.{4})/g, "$1 ").trim()
+    : "Nomor telepon pendaftaran tidak tersedia";
+}
 
 function renderOrderSummary() {
   const itemsList = document.querySelector(".items");
@@ -94,7 +139,11 @@ function renderOrderSummary() {
     shippingCost === 0 ? "Gratis" : formatRupiah(shippingCost);
   document.getElementById("va-total").textContent = formatRupiah(TOTAL);
 
-  if (!shippingIsValid) {
+  if (!registeredPhone) {
+    vaError.hidden = false;
+    vaError.textContent = "Nomor telepon pendaftaran tidak ditemukan atau tidak valid. Silakan daftar dengan nomor telepon yang valid.";
+    paidBtn.disabled = true;
+  } else if (!shippingIsValid) {
     vaError.hidden = false;
     vaError.textContent = "Pilihan ongkir tidak valid. Kembali ke checkout dan pilih ulang metode pengiriman.";
     paidBtn.disabled = true;
@@ -123,9 +172,7 @@ bankTabs.addEventListener("click", (e) => {
   bankTabs.querySelectorAll(".bank-tab").forEach((b) => b.classList.remove("active"));
   btn.classList.add("active");
 
-  const bank = BANKS[btn.dataset.bank];
-  bankName.textContent = bank.name;
-  vaNumber.textContent = bank.va;
+  renderBank(btn.dataset.bank);
 });
 
 /* ===== Petunjuk transfer ===== */
@@ -180,6 +227,10 @@ async function copyText(text, button, message) {
 }
 
 document.getElementById("copyVa").addEventListener("click", (e) => {
+  if (!registeredPhone) {
+    return;
+  }
+
   const raw = vaNumber.textContent.replace(/\s/g, "");
   copyText(raw, e.currentTarget, "Nomor Virtual Account disalin");
 });
@@ -212,7 +263,7 @@ tick();
 
 /* ===== Tombol "Saya Sudah Membayar" ===== */
 paidBtn.addEventListener("click", () => {
-  if (cartItems.length === 0 || !shippingIsValid) {
+  if (cartItems.length === 0 || !shippingIsValid || !registeredPhone) {
     return;
   }
   paidBtn.disabled = true;
@@ -228,10 +279,16 @@ paidBtn.addEventListener("click", () => {
       successUrl.searchParams.set("shipping", String(shippingCost));
     }
     successUrl.searchParams.set("payment", "va");
+    const orderId = searchParams.get("orderId");
+    if (orderId) {
+      successUrl.searchParams.set("orderId", orderId);
+    }
     window.location.href = successUrl.href;
   }, 1800);
 });
 
 /* ===== Mulai ===== */
+copyVa.disabled = !registeredPhone;
+renderBank("bca");
 renderOrderSummary();
 renderGuide();

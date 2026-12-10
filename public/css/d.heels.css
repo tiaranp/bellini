@@ -18,6 +18,7 @@
 
 /* ===== Reset ringan ===== */
 *, *::before, *::after { box-sizing: border-box; }
+#cartCount, #bagCount, #cart-badge, #cartBadge { display: none; }
 html { -webkit-text-size-adjust: 100%; }
 body {
   margin: 0;

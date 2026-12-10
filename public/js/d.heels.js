@@ -122,6 +122,10 @@
   }
 
   addBtn.addEventListener("click", () => {
+    if (!window.BelliniAuth.requireAuthentication()) {
+      return;
+    }
+
     const product = selectedProduct || {
       id: "heels-amarena",
       label: "Slingback",
